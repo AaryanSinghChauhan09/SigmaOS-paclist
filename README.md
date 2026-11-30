@@ -20,47 +20,8 @@ List installed packages by repository. Inspired by Arch Linux `paclist` from `pa
 ./tools-sigmaos.sh install
 ```
 
-## Usage
+## Commands
 
-```bash
-# List all packages by repository
-sigmaos-paclist
+`sigmaos-paclist` — Package lister.
 
-# List specific repository
-sigmaos-paclist core
-sigmaos-paclist extra
-
-# List foreign (AUR) packages
-sigmaos-paclist --foreign
-
-# List explicitly installed packages
-sigmaos-paclist --explicit
-
-# List dependency packages
-sigmaos-paclist --deps
-
-# List orphaned packages
-sigmaos-paclist --orphans
-
-# Verbose output (show all packages)
-sigmaos-paclist --verbose
-```
-
-## Options
-
-| Option | Description |
-|--------|-------------|
-| `-r, --repo <name>` | List packages from specific repository |
-| `-f, --foreign` | List foreign (AUR) packages only |
-| `-e, --explicit` | List explicitly installed packages only |
-| `-d, --deps` | List dependency packages only |
-| `-o, --orphans` | List orphaned packages only |
-| `-n, --native` | List native packages only |
-| `-v, --verbose` | Verbose output |
-| `-h, --help` | Show this help |
-
-## See Also
-
-- [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman) - Pacman wrapper
-- [SigmaOS-pkgstats](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgstats) - Package statistics
-- [SigmaOS-pacman-contrib](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman-contrib) - pacman-contrib utilities
+- `list/search/info/foreign`
