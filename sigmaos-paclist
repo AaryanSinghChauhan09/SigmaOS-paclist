@@ -117,9 +117,65 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
+# SigmaOS backend: use the native sigmaos-pacman CLI when available.
+# Its localdb doesn't record the origin repository, so all installed
+# packages group under "local" (honest reporting).
+if command -v sigmaos-pacman >/dev/null 2>&1; then
+    declare -A EXPL_SET DEP_SET ORPHAN_SET FOREIGN_SET
+    while IFS= read -r p; do EXPL_SET["$p"]=1; done \
+        < <(sigmaos-pacman explicit 2>/dev/null | awk '{print $1}')
+    while IFS= read -r p; do DEP_SET["$p"]=1; done \
+        < <(sigmaos-pacman deps 2>/dev/null | awk '{print $1}')
+    while IFS= read -r p; do ORPHAN_SET["$p"]=1; done \
+        < <(sigmaos-pacman orphans 2>/dev/null | awk '{print $1}')
+    while IFS= read -r p; do FOREIGN_SET["$p"]=1; done \
+        < <(sigmaos-pacman foreign 2>/dev/null | awk '{print $1}')
+
+    passes_filters() {
+        local pkg="$1"
+        [[ -n "$REPO" && "$REPO" != "local" ]] && return 1
+        if [[ "$FOREIGN" == true && -z "${FOREIGN_SET[$pkg]:-}" ]]; then return 1; fi
+        if [[ "$NATIVE" == true && -n "${FOREIGN_SET[$pkg]:-}" ]]; then return 1; fi
+        if [[ "$EXPLICIT" == true && -z "${EXPL_SET[$pkg]:-}" ]]; then return 1; fi
+        if [[ "$DEPS" == true && -z "${DEP_SET[$pkg]:-}" ]]; then return 1; fi
+        if [[ "$ORPHANS" == true && -z "${ORPHAN_SET[$pkg]:-}" ]]; then return 1; fi
+        return 0
+    }
+
+    mapfile -t ALL_PKGS < <(sigmaos-pacman list 2>/dev/null | awk '{print $1}' | sort)
+    FILTERED=()
+    for pkg in "${ALL_PKGS[@]}"; do
+        passes_filters "$pkg" && FILTERED+=("$pkg")
+    done
+
+    if [[ -n "$REPO" ]]; then
+        echo ""
+        info "Packages in repository: $REPO"
+        echo "---"
+        printf '%s\n' "${FILTERED[@]}"
+        echo "---"
+        info "Total: ${#FILTERED[@]} packages"
+    else
+        echo ""
+        info "Packages by repository:"
+        echo "---"
+        echo -e "${BOLD}${BLUE}local${RESET} (${#FILTERED[@]} packages)"
+        if [[ "$VERBOSE" == true ]]; then
+            printf '%s\n' "${FILTERED[@]}"
+        else
+            printf '%s\n' "${FILTERED[@]}" | head -10
+            if [[ ${#FILTERED[@]} -gt 10 ]]; then
+                echo "  ... and $((${#FILTERED[@]} - 10)) more"
+            fi
+        fi
+        echo ""
+    fi
+    exit 0
+fi
+
 # Check if pacman is available
 if ! command -v pacman >/dev/null 2>&1; then
-    err "pacman not found"
+    err "Neither sigmaos-pacman nor pacman found"
     exit 1
 fi
 
