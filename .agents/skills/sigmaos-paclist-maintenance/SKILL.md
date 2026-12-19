@@ -1,6 +1,6 @@
 ---
 name: sigmaos-paclist-maintenance
-description: Maintain SigmaOS-paclist (sigmaos): List installed packages by repository. Filter by repo, foreign, explicit, dependencies, or orphans. Inspired by Arch Linux paclist.
+description: "Maintain SigmaOS-paclist (sigmaos): List installed packages by repository. Filter by repo, foreign, explicit, dependencies, or orphans. Inspired by Arch Linux paclist."
 ---
 
 # SigmaOS-paclist Maintenance & Parity Skill
