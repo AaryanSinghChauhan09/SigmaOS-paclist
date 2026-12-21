@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-paclist
 - **Description:** List installed packages by repository. Filter by repo, foreign, explicit, dependencies, or orphans. Inspired by Arch Linux paclist.
-- **Implementation:** Rust crate — 1 source file(s), ~50 LOC + shell tool(s): `sigmaos-paclist`
+- **Implementation:** Rust — 1 source file(s), ~50 LOC + 2 shell script(s), ~89 LOC + shell tool(s): `sigmaos-paclist`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
+- **Last commit:** docs(skill): fill maintenance status fields from STATUS.md (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
