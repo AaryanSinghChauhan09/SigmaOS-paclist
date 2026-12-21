@@ -3,7 +3,7 @@ name = "sigmaos-paclist"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: SigmaOS-paclist"
+description = "List installed packages by repository. Filter by repo, foreign, explicit, dependencies, or orphans. Inspired by Arch Linux paclist."
 [[bin]]
 name = "sigmaos-paclist"
 path = "src/main.rs"
