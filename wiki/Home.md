@@ -4,7 +4,7 @@ List installed packages by repository. Filter by repo, foreign, explicit, depend
 
 ## Overview
 
-`SigmaOS-paclist` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-paclist` — List installed packages by repository. Filter by repo, foreign, explicit, dependencies, or orphans. Inspired by Arch Linux paclist. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
