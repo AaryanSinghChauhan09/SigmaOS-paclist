@@ -8,6 +8,7 @@ kind = "package_manager"
 version = "0.1.0"
 format = "bash"
 id = "sigmaos-paclist"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "List installed packages by repository. Filter by repo, foreign, explicit, dependencies, or orphans. Inspired by Arch Linux paclist."
 
