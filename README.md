@@ -26,6 +26,12 @@ List installed packages by repository. Inspired by Arch Linux `paclist` from `pa
 
 - `list/search/info/foreign`
 
+## What's next
+
+- Declared next milestone: Integration with sigmaos-pkgstats
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 - [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
